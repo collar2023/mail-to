@@ -1,0 +1,21 @@
+name = "mail-to"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+AUTHOR = "Fu Teng"
+PROJECT_NAME = "Global Digital Information Delivery System"
+COPYRIGHT_NOTICE = "Copyright (c) 2025-2026 Fu Teng. All rights reserved."
+SOLANA_TX_PROOF = "54V4R8Avm7csgcgfpyvnskm8MqBgnnQc5o7mer4Lc94BCvTEmrSq9MLzTsvJo8R3erFSrXkBpYr47PexubRZeYVF"
+MAIL_FROM = "Digital Delivery <system@mail.aillm.net>"
+PUBLIC_ORIGIN = "https://to.aillm.net"
+TURNSTILE_SITE_KEY = "<YOUR_TURNSTILE_SITE_KEY>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mail-to-db"
+database_id = "<YOUR_D1_DATABASE_ID>"
+
+[[r2_buckets]]
+binding = "CONTENT_BUCKET"
+bucket_name = "mail-to-payloads"
