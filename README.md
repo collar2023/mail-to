@@ -124,3 +124,19 @@ CI=1 cf deploy --prebuilt --force     # 直推上线至 to.aillm.net
 ### 线上排障记录（2026-12-02）
 - 首次实测 `/api/claim` 报错：`Transaction simulation failed: Attempt to debit an account but found no record of a prior credit.`
 - 通过新增 `GET /api/treasury` 查得代付金库地址为 `<YOUR_SOLANA_TREASURY_ADDRESS>`，链上余额为 `0 SOL`；补充 SOL 后重新点击签收即刻上链，0.79 秒后读时自愈自动确认 `claimed`。
+
+---
+
+## 6. 下一步演进路线：双链并行锚定（Dual-Chain Anchoring）
+
+依托当前已解耦的深模块契约（`deriveIdentity` / `broadcastMemo` / `checkSignatureStatus`），下一阶段演进目标为 **「Solana 主网（全球跨境公开核验）+ 国家区块链（国内权威司法凭证）」双链并行锚定**：
+
+1. **统一存证通道接口（`AnchorProvider` 契约）**：
+   - 保持 `store.js`、`ui.js` 与 `POST /api/deliver` 核心流程零改动；
+   - 新增独立深模块 `cn-chain.js` 对接国家区块链 / 权威司法存证开放接口，与 `solana.js` 实现同一套签名/锚定/状态查验契约。
+2. **双链并行写入与独立容错**：
+   - 签收时并行触发 Solana 主网 Memo 双签与国家区块链存证，D1 扩展 `cn_tx_id` / `cn_cert_no` 字段；
+   - 单链网络波动不阻塞另一条链的确认，继续沿用读时自愈（Read-Repair）自动补齐双链终态。
+3. **双凭证融合交付**：
+   - 宣纸朱印 A4 PDF 存证证书与离线自验真 `.html` 包同步展示 **Solana 交易哈希（全球跨境公开核验）** 与 **国家区块链存证编号（国内权威司法凭证）**，实现境内外场景的一体化举证闭环。
+
