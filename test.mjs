@@ -262,6 +262,9 @@ function createMockD1() {
   assert.ok(html.includes('#9b1c1c'), 'Missing vermilion seal red #9b1c1c');
   assert.ok(html.includes('Cinzel'), 'Missing Cinzel Roman serif font');
   assert.ok(html.includes('Noto Serif SC'), 'Missing Noto Serif SC font');
+  assert.ok(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'), 'Must NOT load blocked external Google Fonts');
+  assert.ok(html.includes('size: "flexible"') && html.includes('expired-callback') && html.includes('errCaptcha'), 'Missing mobile Turnstile hardening');
+  assert.ok(html.includes('<html lang="zh-CN">'), 'Default language must be zh-CN');
   assert.ok(html.includes('jpegBytesToPdfBlob'), 'Missing native PDF 1.4 generator');
   assert.ok(html.includes('downloadOfflineHtmlProof'), 'Missing offline HTML verifier generator');
 

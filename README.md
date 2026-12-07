@@ -118,12 +118,12 @@ CI=1 cf deploy --prebuilt --force     # 直推上线至 to.aillm.net
 - `MASTER_SECRET`：收件人身份派生主密钥
 - `RESEND_API_KEY`：Resend 发信 API Key
 - `TREASURY_SECRET`：Solana 代付金库私钥（支持 Base58 或 JSON 字节数组）
-- `TURNSTILE_SECRET`：Cloudflare Turnstile 服务端密钥（对应站点公钥 `<YOUR_TURNSTILE_SITE_KEY>`）
+- `TURNSTILE_SECRET`：Cloudflare Turnstile 服务端密钥（对应站点公钥 `0x4AAAAAACNqhda1Tki08uzy`）
 - `SOLANA_RPC_URL`：Helius Solana 主网 RPC（已从旧版源码硬编码迁移至 Secret）
 
 ### 线上排障记录（2026-12-02）
 - 首次实测 `/api/claim` 报错：`Transaction simulation failed: Attempt to debit an account but found no record of a prior credit.`
-- 通过新增 `GET /api/treasury` 查得代付金库地址为 `<YOUR_SOLANA_TREASURY_ADDRESS>`，链上余额为 `0 SOL`；补充 SOL 后重新点击签收即刻上链，0.79 秒后读时自愈自动确认 `claimed`。
+- 通过新增 `GET /api/treasury` 查得代付金库地址为 `R4DjGezavQ11BJD2QL3GyTADjhCWJR5ciY9UXywhd9h`，链上余额为 `0 SOL`；补充 SOL 后重新点击签收即刻上链，0.79 秒后读时自愈自动确认 `claimed`。
 
 ---
 
@@ -139,4 +139,13 @@ CI=1 cf deploy --prebuilt --force     # 直推上线至 to.aillm.net
    - 单链网络波动不阻塞另一条链的确认，继续沿用读时自愈（Read-Repair）自动补齐双链终态。
 3. **双凭证融合交付**：
    - 宣纸朱印 A4 PDF 存证证书与离线自验真 `.html` 包同步展示 **Solana 交易哈希（全球跨境公开核验）** 与 **国家区块链存证编号（国内权威司法凭证）**，实现境内外场景的一体化举证闭环。
+
+---
+
+## 7. 版权声明（License）
+
+`Copyright (c) 2025-2026 Fu Teng (collar2023). All Rights Reserved.`
+
+本项目为专有闭源软件，保留全部商业版权与著作权。未经版权人书面许可，禁止任何形式的复制、分发、修改、转授权、托管提供服务或商业/非商业使用。详见 [LICENSE](./LICENSE)。
+
 
