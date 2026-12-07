@@ -108,22 +108,19 @@ CREATE TABLE IF NOT EXISTS deliveries (
 
 ### 本地验证与发布
 ```bash
-cd /home/ubuntu/workers/mail-to
 node test.mjs                         # 运行 Base58 / Ed25519 双签 / 状态机 / 前端语法测试
 node build.mjs                        # 生成 .cloudflare/output/v1/（零依赖）
-CI=1 cf deploy --prebuilt --force     # 直推上线至 to.aillm.net
+CI=1 cf deploy --prebuilt --force     # 直推上线
 ```
 
-### Secrets 清单（已注入线上 `mail-to`）
+### Secrets 清单（通过 `cf workers secrets update` 注入）
 - `MASTER_SECRET`：收件人身份派生主密钥
 - `RESEND_API_KEY`：Resend 发信 API Key
 - `TREASURY_SECRET`：Solana 代付金库私钥（支持 Base58 或 JSON 字节数组）
-- `TURNSTILE_SECRET`：Cloudflare Turnstile 服务端密钥（对应站点公钥 `0x4AAAAAACNqhda1Tki08uzy`）
-- `SOLANA_RPC_URL`：Helius Solana 主网 RPC（已从旧版源码硬编码迁移至 Secret）
+- `TURNSTILE_SECRET`：Cloudflare Turnstile 服务端密钥
+- `SOLANA_RPC_URL`：Solana 主网 RPC 端点
 
-### 线上排障记录（2026-12-02）
-- 首次实测 `/api/claim` 报错：`Transaction simulation failed: Attempt to debit an account but found no record of a prior credit.`
-- 通过新增 `GET /api/treasury` 查得代付金库地址为 `R4DjGezavQ11BJD2QL3GyTADjhCWJR5ciY9UXywhd9h`，链上余额为 `0 SOL`；补充 SOL 后重新点击签收即刻上链，0.79 秒后读时自愈自动确认 `claimed`。
+> 注：可通过 `GET /api/treasury` 查看当前代付金库的链上地址与余额，确保金库账户存有少量 SOL 用于支付 Memo 交易 Gas。
 
 ---
 
